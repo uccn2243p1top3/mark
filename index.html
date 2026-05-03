@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: sans-serif;
+  }
+
+  .tabs {
+    display: flex;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-size: 16px;
+    opacity: 0.7;
+  }
+
+  /* Individual tab colors */
+  .tab1 { background: #e74c3c; } /* red */
+  .tab2 { background: #27ae60; } /* green */
+  .tab3 { background: #2980b9; } /* blue */
+
+  /* Active tab pops */
+  .tab.active {
+    opacity: 1;
+    font-weight: bold;
+  }
+
+  iframe {
+    width: 100%;
+    height: calc(100vh - 48px);
+    border: none;
+  }
+
+  @media (max-width: 600px) {
+    .tab {
+      font-size: 14px;
+      padding: 10px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="tabs">
+  <button class="tab tab1 active" onclick="loadPage(event, 'https://www.biblegateway.com/passage/?search=Mark%201-6&version=NIV')">Mark 1 to 6</button>
+  <button class="tab tab2" onclick="loadPage(event, 'https://www.biblegateway.com/passage/?search=Mark%207-11&version=NIV')">Mark 7 to 11</button>
+  <button class="tab tab3" onclick="loadPage(event, 'https://www.biblegateway.com/passage/?search=Mark%2012-16&version=NIV')">Mark 12 to 16</button>
+</div>
+
+<iframe id="viewer" src="https://www.biblegateway.com/passage/?search=Mark%201-6&version=NIV"></iframe>
+
+<script>
+function loadPage(evt, url) {
+  document.getElementById('viewer').src = url;
+
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(tab => tab.classList.remove('active'));
+  evt.currentTarget.classList.add('active');
+}
+</script>
+
+</body>
+</html>
